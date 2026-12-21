@@ -89,4 +89,4 @@ have to sign in every time I run the app.*
 ### Session 2026-12-21
 - Q: Default number of search results? → A: 10 (max 50).
 - Q: CLI output format? → A: Plain lines, one result per line.
-- Q: Python package manager? → A: *Open, Sahar deciding (uv or pip).*
+- Q: Python package manager? → A: uv (`uv sync`, `uv run`).

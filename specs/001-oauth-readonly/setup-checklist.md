@@ -43,12 +43,11 @@ Google now calls this the **Google Auth Platform**.
 
 ## G. Python environment (5 min)
 - [ ] Install Python **3.11 or newer**: `python3 --version`.
-- [ ] Recommended: install **uv** (<https://docs.astral.sh/uv/>), then in the repo
-      run `uv sync`. Or: `python3 -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]"`.
+- [ ] Install **uv**: <https://docs.astral.sh/uv/getting-started/installation/>. Check with `uv --version`.
+- [ ] After the step 1 code exists, `uv sync` in the repo installs everything.
 - [ ] Clone the repo: `git clone https://github.com/saharrshirazii/gmail-agent`.
 
 ## H. Spec Kit and Claude Code (10 min)
-- [ ] Install **uv** (Spec Kit needs it): <https://docs.astral.sh/uv/getting-started/installation/>.
 - [ ] Install **Claude Code**: <https://code.claude.com/docs/en/setup>.
 - [ ] `uv tool install specify-cli`
 - [ ] In the repo (clean `git status`): `specify init --here --force --integration claude`

@@ -18,7 +18,7 @@
 | Need | Choice | Why |
 |---|---|---|
 | Language | Python 3.11+ | Required by the brief; good type hints. |
-| Packaging | `pyproject.toml` (+ `uv` or `pip`) | One file for deps and tool config. |
+| Packaging | `pyproject.toml` + **uv** (`uv.lock` committed) | One file for deps; uv is fast and also installs Spec Kit. |
 | Gmail API client | `google-api-python-client` | Official Google client. |
 | OAuth | `google-auth`, `google-auth-oauthlib` (`InstalledAppFlow.run_local_server`) | Official desktop-app flow: opens a browser, catches the redirect on localhost. |
 | Settings | `python-dotenv` + a small `config/settings.py` | Reads `.env`. |

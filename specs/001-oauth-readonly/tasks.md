@@ -9,7 +9,7 @@ Each task ends with something you can run or test.
 ## Phase 1: Skeleton
 - [ ] T001 Create folders `agent/ tools/ config/ tests/ secrets/` with `__init__.py` files.
 - [ ] T002 Add `.gitignore` (`.env`, `secrets/`, `*.json` in `secrets/`, `actions.log`, `.venv/`, `__pycache__/`). **Check:** `git status` is clean after creating a dummy `secrets/token.json`.
-- [ ] T003 Add `pyproject.toml` with deps from the plan; install. **Check:** `python -c "import googleapiclient"`.
+- [ ] T003 Add `pyproject.toml` with deps from the plan; `uv sync`. **Check:** `uv run python -c "import googleapiclient"`.
 - [ ] T004 [P] Add `.env.example` and `config/settings.py`. **Check:** unit test reads defaults.
 
 ## Phase 2: Logging and parsing (pure code, test first)
