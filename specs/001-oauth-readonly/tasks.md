@@ -31,7 +31,7 @@ Each task ends with something you can run or test.
 
 ## Phase 5: CLI
 - [ ] T016 `search`, `read`, `thread` sub-commands in `agent/cli.py`.
-- [ ] T017 [P] Readable output (format chosen in spec open question 3).
+- [ ] T017 [P] Output as plain lines, one result per line (decided 2026-12-21).
 
 ## Phase 6: Docs and verification
 - [ ] T018 README: "Step 1 quick start" (install, auth, three example commands).
@@ -45,4 +45,4 @@ Each task ends with something you can run or test.
   - [ ] AC-4.1 thread in order
   - [ ] AC-5.1 / 5.2 `actions.log` lines, no bodies
   - [ ] AC-6.1 an unread email stays unread
-- [ ] T021 Sahar marks step 1 **accepted** in `specs/README.md`. Then we write spec 002.
+- [ ] T021 Sahar marks step 1 **accepted** in `docs/sdd-workflow.md`. Then run `/speckit-specify` for step 002.

@@ -4,7 +4,7 @@ These rules apply to every spec, plan, task and line of code. A plan that breaks
 one must say so in its "Constitution check" and get Sahar's explicit approval.
 Changing this file needs a version bump and a one-line reason in the changelog.
 
-**Version 1.0.0 (2026-12-21)**
+**Version 1.0.1 (2026-12-21)**
 
 ## Article I: Gmail only (scope)
 
@@ -60,8 +60,9 @@ Changing this file needs a version bump and a one-line reason in the changelog.
 2. Gmail logic lives in plain Python functions that do not depend on the agent
    SDK, so it can be unit tested with a mocked Gmail service.
 3. Every tool has at least one unit test before its step is accepted.
-4. Build in the 7 steps of `roadmap.md`, and stop after each one for Sahar to test.
+4. Build in the 7 steps of `docs/roadmap.md`, and stop after each one for Sahar to test.
 
 ## Changelog
 
 - 1.0.0 (2026-12-21): first version, from the project brief.
+- 1.0.1 (2026-12-21): moved to `.specify/memory/` for Spec Kit; no rule changes.

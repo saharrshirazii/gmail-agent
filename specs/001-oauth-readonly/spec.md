@@ -84,8 +84,9 @@ have to sign in every time I run the app.*
 - Works on macOS, Linux and Windows.
 - All Gmail calls go through one module, so tests can mock it.
 
-## Open questions (Sahar, please answer)
-1. Which Python package manager do you prefer: **uv** (recommended, fast) or
-   **pip + venv**?
-2. Default number of search results: 10 OK?
-3. Should the CLI print results as a table (nicer) or plain lines (simpler)?
+## Clarifications
+
+### Session 2026-12-21
+- Q: Default number of search results? → A: 10 (max 50).
+- Q: CLI output format? → A: Plain lines, one result per line.
+- Q: Python package manager? → A: *Open, Sahar deciding (uv or pip).*

@@ -1,6 +1,6 @@
 # Roadmap: the 7 build steps
 
-Step 1 is fully specified in [001-oauth-readonly/](001-oauth-readonly/). Steps 2
+Step 1 is fully specified in [specs/001-oauth-readonly/](../specs/001-oauth-readonly/). Steps 2
 to 7 are outlines: each becomes a full `spec.md / plan.md / tasks.md` folder
 only after the previous step is accepted, so we use what we learned.
 

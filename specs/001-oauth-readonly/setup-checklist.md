@@ -47,7 +47,16 @@ Google now calls this the **Google Auth Platform**.
       run `uv sync`. Or: `python3 -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]"`.
 - [ ] Clone the repo: `git clone https://github.com/saharrshirazii/gmail-agent`.
 
-## H. Tell Claude you're done
+## H. Spec Kit and Claude Code (10 min)
+- [ ] Install **uv** (Spec Kit needs it): <https://docs.astral.sh/uv/getting-started/installation/>.
+- [ ] Install **Claude Code**: <https://code.claude.com/docs/en/setup>.
+- [ ] `uv tool install specify-cli`
+- [ ] In the repo (clean `git status`): `specify init --here --force --integration claude`
+- [ ] `git diff --stat` to review. If `.specify/memory/constitution.md` was
+      replaced by a blank template, restore ours: `git checkout -- .specify/memory/constitution.md`
+- [ ] Start `claude` in the repo and check that `/speckit-analyze` is listed.
+
+## I. Tell Claude you're done
 - [ ] Answer the open questions at the bottom of `spec.md`.
 - [ ] Say "setup done" in the project thread. Then the step 1 code gets written.
 
