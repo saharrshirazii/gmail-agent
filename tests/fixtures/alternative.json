@@ -1,0 +1,55 @@
+{
+  "id": "alt1",
+  "threadId": "t_alt1",
+  "labelIds": [
+    "INBOX",
+    "UNREAD"
+  ],
+  "snippet": "The plain version.",
+  "internalDate": "1766311200000",
+  "payload": {
+    "mimeType": "multipart/alternative",
+    "filename": "",
+    "headers": [
+      {
+        "name": "From",
+        "value": "Alice Example <alice@example.com>"
+      },
+      {
+        "name": "To",
+        "value": "Test User <tester@example.com>"
+      },
+      {
+        "name": "Subject",
+        "value": "Two versions"
+      },
+      {
+        "name": "Date",
+        "value": "Sun, 21 Dec 2025 11:00:00 +0100"
+      }
+    ],
+    "body": {
+      "size": 0
+    },
+    "parts": [
+      {
+        "mimeType": "text/plain",
+        "filename": "",
+        "headers": [],
+        "body": {
+          "size": 18,
+          "data": "VGhlIHBsYWluIHZlcnNpb24u"
+        }
+      },
+      {
+        "mimeType": "text/html",
+        "filename": "",
+        "headers": [],
+        "body": {
+          "size": 24,
+          "data": "PHA-VGhlIEhUTUwgdmVyc2lvbi48L3A-"
+        }
+      }
+    ]
+  }
+}

@@ -78,7 +78,7 @@ As a user, I want to see every message of a conversation in order.
 **Acceptance Scenarios**:
 
 1. **Given** a valid thread ID, **When** I run `thread <thread_id>`, **Then** the messages are listed oldest first, each with the same fields as User Story 3.
-2. **Given** a thread with more than 25 messages, **When** I read it, **Then** only 25 are shown, with a note.
+2. **Given** a thread with more than 25 messages, **When** I read it, **Then** only the newest 25 are shown, still oldest first, with a note.
 
 ---
 
@@ -140,7 +140,7 @@ As a user, I want to be sure that this step cannot change my mailbox.
 - **FR-008**: System MUST convert HTML-only bodies to plain text.
 - **FR-009**: System MUST cut bodies longer than 20,000 characters and mark them `[truncated]`.
 - **FR-010**: System MUST wrap every email body it returns in `<untrusted_email>` delimiters and escape any closing delimiter inside the body.
-- **FR-011**: Users MUST be able to read a whole thread, oldest first, capped at 25 messages with a note.
+- **FR-011**: Users MUST be able to read a whole thread, oldest first, capped at the newest 25 messages with a note.
 - **FR-012**: System MUST append one JSON line per action to `actions.log` (timestamp, tool, arguments, outcome), never including bodies, tokens or keys.
 - **FR-013**: System MUST NOT change the mailbox in any way (no write permission requested, no write calls in code).
 - **FR-014**: System MUST show friendly messages, not stack traces, for not-found, invalid query, missing credentials and sign-in problems.
@@ -185,6 +185,7 @@ As a user, I want to be sure that this step cannot change my mailbox.
 
 - Q: Max body length? → A: 20,000 characters, then `[truncated]`.
 - Q: Max messages per thread? → A: 25.
+- Q: Which 25 when a thread is longer? → A: The newest 25, shown oldest first.
 - Q: Max search results? → A: 50 (default 10).
 - Q: Python version? → A: 3.11 or newer.
 - Q: Where do secrets live? → A: git-ignored `secrets/` (`credentials.json`, `token.json`).

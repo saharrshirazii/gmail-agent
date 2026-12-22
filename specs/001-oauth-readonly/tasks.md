@@ -32,11 +32,11 @@ Single project at the repository root: `agent/`, `tools/`, `config/`, `tests/` (
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 Create `agent/`, `tools/`, `config/`, `tests/`, `tests/fixtures/` with `__init__.py` files
+- [x] T001 Create `agent/`, `tools/`, `config/`, `tests/`, `tests/fixtures/` with `__init__.py` files
 - [x] T002 Add root `.gitignore` (`.env`, `secrets/`, `credentials.json`, `token.json`, `actions.log`, `.venv/`, caches). Done in PR 1.
-- [ ] T003 Add `pyproject.toml` with the dependencies from plan.md and run `uv sync`. **Check:** `uv run python -c "import googleapiclient"`
-- [ ] T004 [P] Add `.env.example` with every setting from plan.md, no secrets
-- [ ] T005 [P] Configure `ruff` and `pytest` in `pyproject.toml`
+- [x] T003 Add `pyproject.toml` with the dependencies from plan.md and run `uv sync`. **Check:** `uv run python -c "import googleapiclient"`
+- [x] T004 [P] Add `.env.example` with every setting from plan.md, no secrets
+- [x] T005 [P] Configure `ruff` and `pytest` in `pyproject.toml`
 
 ---
 
@@ -44,10 +44,10 @@ Single project at the repository root: `agent/`, `tools/`, `config/`, `tests/` (
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T006 Test then implement `config/settings.py` (loads `.env`, paths, limits, scopes) in `tests/test_settings.py`
-- [ ] T007 [P] Save Gmail API JSON fixtures in `tests/fixtures/`: plain, HTML-only, multipart/alternative, nested with attachment, long body, thread of 3, thread of 30
-- [ ] T008 Create `FakeGmailService` that serves the fixtures in `tests/conftest.py`
-- [ ] T009 Test then implement `tools/action_log.py` (append-only JSON lines) in `tests/test_action_log.py`
+- [x] T006 Test then implement `config/settings.py` (loads `.env`, paths, limits, scopes) in `tests/test_settings.py`
+- [x] T007 [P] Save Gmail API JSON fixtures in `tests/fixtures/`: plain, HTML-only, multipart/alternative, nested with attachment, long body, thread of 3, thread of 30
+- [x] T008 Create `FakeGmailService` that serves the fixtures in `tests/conftest.py`
+- [x] T009 Test then implement `tools/action_log.py` (append-only JSON lines) in `tests/test_action_log.py`
 
 **Checkpoint**: settings, fixtures, fake service and logger ready.
 
@@ -61,15 +61,15 @@ Single project at the repository root: `agent/`, `tools/`, `config/`, `tests/` (
 
 ### Tests for User Story 1
 
-- [ ] T010 [P] [US1] Unit tests for token load, refresh, scope mismatch and `RefreshError` handling (Google auth objects mocked) in `tests/test_gmail_client.py`
+- [x] T010 [P] [US1] Unit tests for token load, refresh, scope mismatch and `RefreshError` handling (Google auth objects mocked) in `tests/test_gmail_client.py`
 
 ### Implementation for User Story 1
 
-- [ ] T011 [US1] Implement load / refresh / sign in / save token (file mode 0600) / scope mismatch → sign in again in `tools/gmail_client.py` (FR-001 to FR-004)
-- [ ] T012 [US1] Friendly errors for missing `credentials.json` and `RefreshError` in `tools/gmail_client.py` (FR-014)
-- [ ] T013 [US1] `auth` command printing `Signed in as <email>` (via `users.getProfile`) in `agent/cli.py`
+- [x] T011 [US1] Implement load / refresh / sign in / save token (file mode 0600) / scope mismatch → sign in again in `tools/gmail_client.py` (FR-001 to FR-004)
+- [x] T012 [US1] Friendly errors for missing `credentials.json` and `RefreshError` in `tools/gmail_client.py` (FR-014)
+- [x] T013 [US1] `auth` command printing `Signed in as <email>` (via `users.getProfile`) in `agent/cli.py`
 
-**Checkpoint**: Sahar verifies US1 scenarios 1 to 3 and 6 by hand.
+**Checkpoint** (covered by T031): Sahar verifies US1 scenarios 1 to 3 and 6 by hand.
 
 ---
 
@@ -77,7 +77,7 @@ Single project at the repository root: `agent/`, `tools/`, `config/`, `tests/` (
 
 **Goal**: guarantee that no code path can change the mailbox.
 
-- [ ] T014 [P] [US6] Test that `GMAIL_SCOPES` contains only `gmail.readonly`, and that no file in `tools/` or `agent/` calls `modify`, `trash`, `delete`, `send`, `batchModify` or `batchDelete`, in `tests/test_readonly_guard.py` (FR-013)
+- [x] T014 [P] [US6] Test that `GMAIL_SCOPES` contains only `gmail.readonly`, and that no file in `tools/` or `agent/` calls `modify`, `trash`, `delete`, `send`, `batchModify` or `batchDelete`, in `tests/test_readonly_guard.py` (FR-013)
 
 ---
 
@@ -89,12 +89,12 @@ Single project at the repository root: `agent/`, `tools/`, `config/`, `tests/` (
 
 ### Tests for User Story 2
 
-- [ ] T015 [P] [US2] Tests for default 10, max 50, empty result, invalid query (HTTP 400) in `tests/test_search.py`
+- [x] T015 [P] [US2] Tests for default 10, max 50, empty result, invalid query (HTTP 400) in `tests/test_search.py`
 
 ### Implementation for User Story 2
 
-- [ ] T016 [US2] Implement `search_emails()` and the `EmailSummary` dataclass in `tools/gmail_read.py` (FR-005, FR-006)
-- [ ] T017 [US2] `search` command, plain lines, one result per line, in `agent/cli.py` (FR-015)
+- [x] T016 [US2] Implement `search_emails()` and the `EmailSummary` dataclass in `tools/gmail_read.py` (FR-005, FR-006)
+- [x] T017 [US2] `search` command, plain lines, one result per line, in `agent/cli.py` (FR-015)
 
 ---
 
@@ -106,14 +106,14 @@ Single project at the repository root: `agent/`, `tools/`, `config/`, `tests/` (
 
 ### Tests for User Story 3
 
-- [ ] T018 [P] [US3] Tests for base64url decode, HTML → text, truncation at 20,000, `<untrusted_email>` wrapping and closing-tag escaping in `tests/test_parsing.py`
-- [ ] T019 [P] [US3] Tests for every fixture type and 404 → `NotFoundError` in `tests/test_read_email.py`
+- [x] T018 [P] [US3] Tests for base64url decode, HTML → text, truncation at 20,000, `<untrusted_email>` wrapping and closing-tag escaping in `tests/test_parsing.py`
+- [x] T019 [P] [US3] Tests for every fixture type and 404 → `NotFoundError` in `tests/test_read_email.py`
 
 ### Implementation for User Story 3
 
-- [ ] T020 [US3] Implement MIME walking, decoding, HTML → text, truncation, wrapping and escaping in `tools/parsing.py` (FR-008 to FR-010)
-- [ ] T021 [US3] Implement `read_email()`, `Email` and `AttachmentInfo` in `tools/gmail_read.py` (FR-007)
-- [ ] T022 [US3] `read` command in `agent/cli.py`
+- [x] T020 [US3] Implement MIME walking, decoding, HTML → text, truncation, wrapping and escaping in `tools/parsing.py` (FR-008 to FR-010)
+- [x] T021 [US3] Implement `read_email()`, `Email` and `AttachmentInfo` in `tools/gmail_read.py` (FR-007)
+- [x] T022 [US3] `read` command in `agent/cli.py`
 
 ---
 
@@ -123,9 +123,9 @@ Single project at the repository root: `agent/`, `tools/`, `config/`, `tests/` (
 
 **Independent Test**: `thread <id>` on a 3-message test thread.
 
-- [ ] T023 [P] [US4] Tests for order and the 25-message cap in `tests/test_read_thread.py`
-- [ ] T024 [US4] Implement `read_thread()` and `Thread` in `tools/gmail_read.py` (FR-011)
-- [ ] T025 [US4] `thread` command in `agent/cli.py`
+- [x] T023 [P] [US4] Tests for order and the 25-message cap in `tests/test_read_thread.py`
+- [x] T024 [US4] Implement `read_thread()` and `Thread` in `tools/gmail_read.py` (FR-011)
+- [x] T025 [US4] `thread` command in `agent/cli.py`
 
 ---
 
@@ -133,16 +133,16 @@ Single project at the repository root: `agent/`, `tools/`, `config/`, `tests/` (
 
 **Goal**: one log line per tool call, never with body text.
 
-- [ ] T026 [P] [US5] Tests that each of `search_emails`, `read_email`, `read_thread` writes exactly one line and no body text in `tests/test_tool_logging.py` (FR-012)
-- [ ] T027 [US5] Call `action_log` from each tool in `tools/gmail_read.py`
+- [x] T026 [P] [US5] Tests that each of `search_emails`, `read_email`, `read_thread` writes exactly one line and no body text in `tests/test_tool_logging.py` (FR-012)
+- [x] T027 [US5] Call `action_log` from each tool in `tools/gmail_read.py`
 
 ---
 
 ## Phase 9: Polish & Cross-Cutting Concerns
 
-- [ ] T028 [P] "Step 1 quick start" in `README.md` (install, auth, three example commands)
-- [ ] T029 `uv run pytest` green and `uv run ruff check` clean
-- [ ] T030 [P] Test then implement the no-connection message (`No connection to Gmail. Check your internet and try again.`) for network errors in `tools/gmail_client.py` and `agent/cli.py` (FR-016)
+- [x] T028 [P] "Step 1 quick start" in `README.md` (install, auth, three example commands)
+- [x] T029 `uv run pytest` green and `uv run ruff check` clean
+- [x] T030 [P] Test then implement the no-connection message (`No connection to Gmail. Check your internet and try again.`) for network errors in `tools/gmail_client.py` and `agent/cli.py` (FR-016)
 - [ ] T031 **Sahar's manual acceptance run** on the test account:
   - [ ] US1 scenarios 1 to 6 (consent screen read-only, sign in once, refresh, invalid token, `git status` clean)
   - [ ] US2 scenarios 1 to 3 (search, empty, invalid)

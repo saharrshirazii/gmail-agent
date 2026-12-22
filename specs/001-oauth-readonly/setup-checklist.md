@@ -66,6 +66,7 @@ Google now calls this the **Google Auth Platform**.
 | Symptom | Fix |
 |---|---|
 | `Error 403: access_denied` on sign-in | The account isn't in **Test users** (step D). |
+| Google shows `400 malformed request` during sign-in (seen with several Google accounts signed in to Chrome) | Run `auth` again, copy the link it prints, and open it in an **Incognito window**. |
 | `redirect_uri_mismatch` | The client is not type **Desktop app** (step E). |
 | Sign-in works, then fails a week later | Normal in Testing mode. Run `auth` again. |
 | "Google hasn't verified this app" warning | Normal for your own test app. Click **Continue**. |
