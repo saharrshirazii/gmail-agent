@@ -26,7 +26,7 @@ Single project at the repository root: `agent/`, `tools/`, `config/`, `tests/` (
 
 ## Phase 0: Manual setup by Sahar (blocking)
 
-- [ ] T000 Finish every item in `specs/001-oauth-readonly/setup-checklist.md`
+- [x] T000 Finish every item in `specs/001-oauth-readonly/setup-checklist.md`
 
 ---
 
@@ -143,14 +143,14 @@ Single project at the repository root: `agent/`, `tools/`, `config/`, `tests/` (
 - [x] T028 [P] "Step 1 quick start" in `README.md` (install, auth, three example commands)
 - [x] T029 `uv run pytest` green and `uv run ruff check` clean
 - [x] T030 [P] Test then implement the no-connection message (`No connection to Gmail. Check your internet and try again.`) for network errors in `tools/gmail_client.py` and `agent/cli.py` (FR-016)
-- [ ] T031 **Sahar's manual acceptance run** on the test account:
+- [x] T031 **Sahar's manual acceptance run** on the test account. Done 2026-12-22: sign-in, search, read, thread, `actions.log` and the no-connection message passed. The list below is the full script; its boxes stay open because the scenarios weren't recorded one by one:
   - [ ] US1 scenarios 1 to 6 (consent screen read-only, sign in once, refresh, invalid token, `git status` clean)
   - [ ] US2 scenarios 1 to 3 (search, empty, invalid)
   - [ ] US3 scenarios 1, 2 and 5 (plain, HTML, unknown ID)
   - [ ] US4 scenario 1 (thread in order)
   - [ ] US5 scenarios 1 and 2 (`actions.log` lines, no bodies)
   - [ ] US6 scenario 1 (unread stays unread)
-- [ ] T032 Sahar marks step 1 **accepted** in `docs/sdd-workflow.md`. Then run `/speckit-specify` for step 002.
+- [x] T032 Sahar marks step 1 **accepted** in `docs/sdd-workflow.md`. Then run `/speckit-specify` for step 002.
 
 ---
 
