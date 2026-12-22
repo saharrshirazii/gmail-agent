@@ -1,0 +1,40 @@
+{
+  "id": "plain1",
+  "threadId": "t_plain1",
+  "labelIds": [
+    "INBOX",
+    "UNREAD"
+  ],
+  "snippet": "Hello Tester, Lunch on Friday? It&#39;s on me",
+  "internalDate": "1766311200000",
+  "payload": {
+    "mimeType": "text/plain",
+    "filename": "",
+    "headers": [
+      {
+        "name": "From",
+        "value": "Alice Example <alice@example.com>"
+      },
+      {
+        "name": "To",
+        "value": "Test User <tester@example.com>"
+      },
+      {
+        "name": "Subject",
+        "value": "Lunch on Friday"
+      },
+      {
+        "name": "Date",
+        "value": "Sun, 21 Dec 2025 11:00:00 +0100"
+      },
+      {
+        "name": "Cc",
+        "value": "Bob Example <bob@example.com>"
+      }
+    ],
+    "body": {
+      "size": 48,
+      "data": "SGVsbG8gVGVzdGVyLA0KDQpMdW5jaCBvbiBGcmlkYXk_IOKYlQ0KDQpBbGljZQ0K"
+    }
+  }
+}

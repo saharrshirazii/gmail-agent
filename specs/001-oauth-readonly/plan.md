@@ -96,9 +96,7 @@ gmail-agent/
 ├── tests/
 │   ├── conftest.py         # fake Gmail service fixture
 │   ├── fixtures/           # sample Gmail API JSON responses
-│   ├── test_parsing.py
-│   ├── test_gmail_read.py
-│   └── test_action_log.py
+│   └── test_*.py           # one file per area, see tasks.md
 ├── .env.example            # documented settings, no secrets
 ├── .gitignore
 ├── pyproject.toml
@@ -135,7 +133,8 @@ THREAD_MAX_MESSAGES=25
 2. If the saved token's scopes differ from `GMAIL_SCOPES`, ignore it and sign in
    again (this is how later steps add scopes safely).
 3. If expired and it has a refresh token, call `creds.refresh(Request())`.
-4. Otherwise run `InstalledAppFlow.from_client_secrets_file(...).run_local_server(port=0)`.
+4. Only the `auth` command opens a browser; every other command prints "run auth" instead.
+   `auth` reuses a working sign-in, and otherwise runs `InstalledAppFlow.from_client_secrets_file(...).run_local_server(port=0)`.
 5. Save the token, with file permissions `0600` on macOS/Linux.
 6. On `RefreshError`, delete nothing; raise a friendly `AuthError("Run: python -m agent.cli auth")`.
 7. `build("gmail", "v1", credentials=creds, cache_discovery=False)`.
@@ -149,9 +148,10 @@ Each function takes an injected `service` (so tests pass a fake), returns plain
 dataclasses, and logs itself.
 
 ```python
-def search_emails(service, query: str, max_results: int = 10) -> list[EmailSummary]:
+def search_emails(service, query: str, max_results: int | None = None) -> list[EmailSummary]:
     """Search Gmail with Gmail query syntax (e.g. 'from:alice is:unread').
-    Returns id, thread_id, date, sender, subject, snippet for each match."""
+    Returns id, thread_id, date, sender, subject, snippet for each match.
+    None means SEARCH_DEFAULT_LIMIT (10); more than SEARCH_MAX_LIMIT (50) is lowered to it."""
 
 def read_email(service, message_id: str) -> Email:
     """Read one email by message ID. Body is plain text, wrapped as untrusted data."""
@@ -172,7 +172,9 @@ Data shapes (`dataclasses`): `EmailSummary`, `Email` (adds `to`, `cc`, `labels`,
 ## Parsing rules (`tools/parsing.py`)
 
 - Walk `payload.parts` recursively; prefer `text/plain`, fall back to `text/html`
-  converted with BeautifulSoup (`get_text("\n")`, collapse blank lines).
+  converted with BeautifulSoup (line breaks only at block tags and `<br>`, so
+  `Hello <b>Bob</b>` stays on one line; collapse blank lines).
+- Remove control characters, so an email can't send escape codes to the terminal.
 - Decode with `base64.urlsafe_b64decode` (pad to a multiple of 4).
 - Truncate at `BODY_MAX_CHARS` and append `[truncated]`.
 - Wrap: `<untrusted_email id="{id}">\n{body}\n</untrusted_email>`; escape any
@@ -182,8 +184,10 @@ Data shapes (`dataclasses`): `EmailSummary`, `Email` (adds `to`, `cc`, `labels`,
 
 | Case | Behaviour |
 |---|---|
-| `HttpError` 404 | `NotFoundError` → CLI prints `Email not found.` |
+| `HttpError` 404, or 400 "Invalid id value" | `NotFoundError` → CLI prints `Email not found.` |
 | `HttpError` 400 on search | CLI prints Gmail's message. |
+| Other `HttpError` (for example 403, Gmail API not enabled) | CLI prints Gmail's message. |
+| `GMAIL_SCOPES` contains anything but `gmail.readonly` | Refused with a message (Constitution, Article IV). |
 | `HttpError` 429 / 5xx | Retry with exponential backoff (the client's `num_retries=3`). |
 | No network (connection / DNS error) | CLI prints `No connection to Gmail. Check your internet and try again.` |
 | Missing `credentials.json` | Friendly message pointing to `setup-checklist.md`. |

@@ -1,0 +1,114 @@
+{
+  "id": "thread3",
+  "historyId": "1",
+  "messages": [
+    {
+      "id": "thread3_m03",
+      "threadId": "thread3",
+      "labelIds": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "snippet": "Message number 3",
+      "internalDate": "1766311380000",
+      "payload": {
+        "mimeType": "text/plain",
+        "filename": "",
+        "headers": [
+          {
+            "name": "From",
+            "value": "Alice Example <alice@example.com>"
+          },
+          {
+            "name": "To",
+            "value": "Test User <tester@example.com>"
+          },
+          {
+            "name": "Subject",
+            "value": "Re: Trip"
+          },
+          {
+            "name": "Date",
+            "value": "Sun, 21 Dec 2025 10:03:00 +0000"
+          }
+        ],
+        "body": {
+          "size": 16,
+          "data": "TWVzc2FnZSBudW1iZXIgMw"
+        }
+      }
+    },
+    {
+      "id": "thread3_m01",
+      "threadId": "thread3",
+      "labelIds": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "snippet": "Message number 1",
+      "internalDate": "1766311260000",
+      "payload": {
+        "mimeType": "text/plain",
+        "filename": "",
+        "headers": [
+          {
+            "name": "From",
+            "value": "Alice Example <alice@example.com>"
+          },
+          {
+            "name": "To",
+            "value": "Test User <tester@example.com>"
+          },
+          {
+            "name": "Subject",
+            "value": "Trip"
+          },
+          {
+            "name": "Date",
+            "value": "Sun, 21 Dec 2025 10:01:00 +0000"
+          }
+        ],
+        "body": {
+          "size": 16,
+          "data": "TWVzc2FnZSBudW1iZXIgMQ"
+        }
+      }
+    },
+    {
+      "id": "thread3_m02",
+      "threadId": "thread3",
+      "labelIds": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "snippet": "Message number 2",
+      "internalDate": "1766311320000",
+      "payload": {
+        "mimeType": "text/plain",
+        "filename": "",
+        "headers": [
+          {
+            "name": "From",
+            "value": "Alice Example <alice@example.com>"
+          },
+          {
+            "name": "To",
+            "value": "Test User <tester@example.com>"
+          },
+          {
+            "name": "Subject",
+            "value": "Re: Trip"
+          },
+          {
+            "name": "Date",
+            "value": "Sun, 21 Dec 2025 10:02:00 +0000"
+          }
+        ],
+        "body": {
+          "size": 16,
+          "data": "TWVzc2FnZSBudW1iZXIgMg"
+        }
+      }
+    }
+  ]
+}

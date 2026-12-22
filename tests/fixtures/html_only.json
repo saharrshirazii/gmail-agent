@@ -1,0 +1,36 @@
+{
+  "id": "html1",
+  "threadId": "t_html1",
+  "labelIds": [
+    "INBOX",
+    "UNREAD"
+  ],
+  "snippet": "Big sale Hello Tester",
+  "internalDate": "1766311200000",
+  "payload": {
+    "mimeType": "text/html",
+    "filename": "",
+    "headers": [
+      {
+        "name": "From",
+        "value": "Shop <news@shop.example>"
+      },
+      {
+        "name": "To",
+        "value": "Test User <tester@example.com>"
+      },
+      {
+        "name": "Subject",
+        "value": "Big sale"
+      },
+      {
+        "name": "Date",
+        "value": "Sun, 21 Dec 2025 11:00:00 +0100"
+      }
+    ],
+    "body": {
+      "size": 201,
+      "data": "PGh0bWw-PGhlYWQ-PHRpdGxlPklnbm9yZSB0aXRsZTwvdGl0bGU-PHN0eWxlPnB7Y29sb3I6cmVkfTwvc3R5bGU-PC9oZWFkPjxib2R5PjxoMT5CaWcgICBzYWxlPC9oMT48cD5IZWxsbyA8Yj5UZXN0ZXI8L2I-LCBzYXZlJm5ic3A7MjAlLjwvcD48c2NyaXB0PmFsZXJ0KDEpPC9zY3JpcHQ-PHA-Rmlyc3Q8YnI-U2Vjb25kPC9wPjwvYm9keT48L2h0bWw-"
+    }
+  }
+}

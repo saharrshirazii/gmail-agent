@@ -122,7 +122,7 @@ feature branch ──PR──▶ dev ──(Sahar, when everything works)──�
 
 | Step | Spec | Plan | Tasks | Code | Accepted |
 |---|---|---|---|---|---|
-| 001 OAuth + read-only | ✅ draft | ✅ draft | ✅ draft | ⬜ | ⬜ |
+| 001 OAuth + read-only | ✅ draft | ✅ draft | ✅ draft | ✅ | ⬜ |
 | 002 Agent loop | outline in roadmap | ⬜ | ⬜ | ⬜ | ⬜ |
 | 003 Write tools | outline | ⬜ | ⬜ | ⬜ | ⬜ |
 | 004 Labels, filters, settings | outline | ⬜ | ⬜ | ⬜ | ⬜ |

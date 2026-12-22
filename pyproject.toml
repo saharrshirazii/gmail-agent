@@ -1,0 +1,35 @@
+[project]
+name = "gmail-agent"
+version = "0.1.0"
+description = "A Gmail-only AI agent. Step 1: sign-in and read-only search/read."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "google-api-python-client>=2.204.1",
+    "google-auth>=2.63.7",
+    "google-auth-oauthlib>=1.6.0",
+    "python-dotenv>=1.2.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-mock>=3.17.0",
+    "ruff>=0.17.8",
+]
+
+[tool.uv]
+package = false  # run from the repo root: uv run python -m agent.cli
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".specify", ".claude", "*.md"]  # Spec Kit's own files and our docs
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

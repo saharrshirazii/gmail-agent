@@ -1,0 +1,102 @@
+{
+  "id": "att1",
+  "threadId": "t_att1",
+  "labelIds": [
+    "INBOX",
+    "UNREAD"
+  ],
+  "snippet": "Invoice attached.",
+  "internalDate": "1766311200000",
+  "payload": {
+    "mimeType": "multipart/mixed",
+    "filename": "",
+    "headers": [
+      {
+        "name": "From",
+        "value": "Alice Example <alice@example.com>"
+      },
+      {
+        "name": "To",
+        "value": "Test User <tester@example.com>"
+      },
+      {
+        "name": "Subject",
+        "value": "Invoice 42"
+      },
+      {
+        "name": "Date",
+        "value": "Sun, 21 Dec 2025 11:00:00 +0100"
+      }
+    ],
+    "body": {
+      "size": 0
+    },
+    "parts": [
+      {
+        "mimeType": "multipart/related",
+        "filename": "",
+        "headers": [],
+        "body": {
+          "size": 0
+        },
+        "parts": [
+          {
+            "mimeType": "multipart/alternative",
+            "filename": "",
+            "headers": [],
+            "body": {
+              "size": 0
+            },
+            "parts": [
+              {
+                "mimeType": "text/plain",
+                "filename": "",
+                "headers": [],
+                "body": {
+                  "size": 17,
+                  "data": "SW52b2ljZSBhdHRhY2hlZC4"
+                }
+              },
+              {
+                "mimeType": "text/html",
+                "filename": "",
+                "headers": [],
+                "body": {
+                  "size": 24,
+                  "data": "PHA-SW52b2ljZSBhdHRhY2hlZC48L3A-"
+                }
+              }
+            ]
+          },
+          {
+            "mimeType": "image/png",
+            "filename": "logo.png",
+            "headers": [],
+            "body": {
+              "size": 512,
+              "attachmentId": "A0"
+            }
+          }
+        ]
+      },
+      {
+        "mimeType": "application/pdf",
+        "filename": "invoice.pdf",
+        "headers": [],
+        "body": {
+          "size": 20480,
+          "attachmentId": "A1"
+        }
+      },
+      {
+        "mimeType": "text/plain",
+        "filename": "notes.txt",
+        "headers": [],
+        "body": {
+          "size": 22,
+          "data": "U0VDUkVUIEFUVEFDSE1FTlQgVEVYVA"
+        }
+      }
+    ]
+  }
+}
