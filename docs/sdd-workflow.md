@@ -92,8 +92,14 @@ gmail-agent/
 | 8 | Converge | `/speckit-converge` (repeat with implement until `Converged`) | |
 | 9 | **Sahar verifies** the acceptance criteria on the test account, then **stop** | | |
 
-Step 001 was written by hand in the same format, so for it you can start at
-`/speckit-analyze` to check it, then `/speckit-implement`.
+Step 001 was written by hand in Spec Kit's template format, so for it you can
+start at `/speckit-analyze` to check it, then `/speckit-implement`. Because
+`/speckit-specify` didn't create that folder, first tell Spec Kit which feature is
+active (in the terminal where you start `claude`):
+
+```bash
+export SPECIFY_FEATURE_DIRECTORY=specs/001-oauth-readonly
+```
 
 If something surprising comes up during implementation, we stop, update the
 spec or plan, then continue. The docs never drift from the code.

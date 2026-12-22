@@ -1,8 +1,38 @@
-# Plan 001: OAuth and read-only search/read
+# Implementation Plan: OAuth sign-in and read-only search/read
 
-**Spec:** [spec.md](spec.md) · **Status:** Draft
+**Branch**: `feature/001-oauth-readonly` | **Date**: 2026-12-21 (updated 2026-12-22) | **Spec**: [spec.md](./spec.md)
 
-## Constitution check
+## Summary
+
+Sign in to a test Gmail account with Google's desktop OAuth flow using only the
+`gmail.readonly` permission, save the token locally (git-ignored), and offer three
+read-only tools (`search_emails`, `read_email`, `read_thread`) through a small
+command-line tool. Every call is logged to `actions.log`. No AI in this step; the
+tools are plain Python functions that step 2 will wrap for the Claude Agent SDK.
+
+## Technical Context
+
+**Language/Version**: Python 3.11+
+
+**Primary Dependencies**: `google-api-python-client`, `google-auth`, `google-auth-oauthlib`, `python-dotenv`, `beautifulsoup4`
+
+**Storage**: local files only: `secrets/token.json`, `actions.log`
+
+**Testing**: `pytest`, `pytest-mock`, with a fake Gmail service serving JSON fixtures
+
+**Target Platform**: macOS, Linux and Windows desktop
+
+**Project Type**: CLI (later: agent)
+
+**Performance Goals**: [NEEDS CLARIFICATION: none set; see spec SC-007]
+
+**Constraints**: read-only permission; body cut at 20,000 characters; thread capped at 25 messages; search default 10, max 50
+
+**Scale/Scope**: one user, one test account
+
+## Constitution Check
+
+*GATE: must pass before implementation. Re-check after design changes.*
 
 | Article | How this plan complies |
 |---|---|
@@ -10,8 +40,11 @@
 | II Untrusted data | `read_email` / `read_thread` wrap bodies in `<untrusted_email>` tags. |
 | III Safety | No write operations exist. No delete calls anywhere. |
 | IV Least privilege | Only scope: `https://www.googleapis.com/auth/gmail.readonly`. Secrets git-ignored. |
-| V Auditability | `tools/logging.py` writes one JSON line per call to `actions.log`. |
+| V Auditability | `tools/action_log.py` writes one JSON line per call to `actions.log`. |
 | VI Quality | Plain functions, typed, docstrings, mocked unit tests. |
+| VII Ask, don't assume | No AI choices in this step; open items are marked NEEDS CLARIFICATION in the spec. |
+
+Result: **pass**, no violations.
 
 ## Technology choices
 
@@ -29,7 +62,22 @@
 The Claude Agent SDK (`claude-agent-sdk`) is **not** added in this step. It
 arrives in step 2, where each function below gets a thin `@tool` wrapper.
 
-## Project structure after step 1
+## Project Structure
+
+### Documentation (this feature)
+
+```text
+specs/001-oauth-readonly/
+├── spec.md
+├── plan.md               # this file
+├── tasks.md
+└── setup-checklist.md    # manual Google Cloud / Anthropic / tooling setup
+```
+
+No separate research.md, data-model.md or contracts/: the technology choices,
+data shapes and tool contracts are small enough to live in this file.
+
+### Source Code (repository root)
 
 ```
 gmail-agent/
@@ -59,6 +107,10 @@ gmail-agent/
 
 `credentials.json` (downloaded by Sahar) and `token.json` (created on first
 sign-in) live in a `secrets/` folder that is git-ignored.
+
+**Structure Decision**: single project at the repository root using the folders
+named in the project brief (`agent/`, `tools/`, `config/`, `tests/`) instead of
+Spec Kit's default `src/` layout.
 
 ## Configuration (`.env`)
 
@@ -149,7 +201,7 @@ One JSON line per call, for example:
   multipart, HTML-only, nested parts, attachments, truncation, tag escaping, 404,
   empty search, and that the log line has no body text.
 - **Manual (Sahar):** run each acceptance criterion in the spec against the test
-  account; tick them in `tasks.md` T020.
+  account; tick them in `tasks.md` T031.
 
 ## Risks
 
@@ -158,3 +210,7 @@ One JSON line per call, for example:
 | Consent screen not set up correctly | Step-by-step `setup-checklist.md`. |
 | 7-day token expiry in Testing mode | Clear "run auth again" message. |
 | Odd MIME structures | Fixtures from real (test-account) emails. |
+
+## Complexity Tracking
+
+No constitution violations to justify.
