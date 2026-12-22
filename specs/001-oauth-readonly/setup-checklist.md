@@ -5,8 +5,11 @@ Total time: about 30 to 45 minutes. Google renames console menus often; if a
 name below doesn't match, search the console for the bold words.
 
 ## A. Test Gmail account (5 min)
-- [ ] Create a **new** Gmail account just for this project (for example
-      `yourname.agenttest@gmail.com`). Never develop against your real inbox.
+- [ ] Use an **old Gmail account you rarely use** as the test account (decided
+      2026-12-22; Google wouldn't verify a new account). Never develop against
+      your main personal or work inbox. Don't write the address in the repo.
+- [ ] Before you start, look through it and archive or delete anything private
+      you don't want the agent to read during testing.
 - [ ] Send it 10 to 20 sample emails from another account: plain text, one with
       HTML formatting, one with an attachment, a reply thread of 3+ messages,
       and a couple of newsletters. These become your test data.
