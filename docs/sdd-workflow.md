@@ -98,7 +98,21 @@ Step 001 was written by hand in the same format, so for it you can start at
 If something surprising comes up during implementation, we stop, update the
 spec or plan, then continue. The docs never drift from the code.
 
-## 6. Status
+## 6. Branch flow (decided by Sahar, 2026-12-22)
+
+```
+feature branch ──PR──▶ dev ──(Sahar, when everything works)──▶ main
+```
+
+- `main` **is production**. There is no separate production branch.
+- Every feature (each build step, and each 005 sub-feature) gets its **own branch**.
+- Each feature branch is merged into `dev` through a pull request, after Sahar approves it.
+- Claude never merges into `main`. Sahar moves `dev` to `main` personally once
+  everything on `dev` works.
+- Branch naming: *proposed* `feature/NNN-short-name`, matching the spec folder
+  (for example `feature/001-oauth-readonly`). Waiting for Sahar to confirm.
+
+## 7. Status
 
 | Step | Spec | Plan | Tasks | Code | Accepted |
 |---|---|---|---|---|---|
