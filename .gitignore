@@ -1,0 +1,22 @@
+# Secrets: never commit (Constitution Article IV)
+.env
+secrets/
+credentials.json
+token.json
+
+# Runtime output
+actions.log
+
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# OS
+.DS_Store
