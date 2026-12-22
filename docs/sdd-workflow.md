@@ -109,8 +109,8 @@ feature branch ──PR──▶ dev ──(Sahar, when everything works)──�
 - Each feature branch is merged into `dev` through a pull request, after Sahar approves it.
 - Claude never merges into `main`. Sahar moves `dev` to `main` personally once
   everything on `dev` works.
-- Branch naming: *proposed* `feature/NNN-short-name`, matching the spec folder
-  (for example `feature/001-oauth-readonly`). Waiting for Sahar to confirm.
+- Branch naming: `feature/NNN-short-name`, matching the spec folder
+  (for example `feature/001-oauth-readonly`). Confirmed by Sahar.
 
 ## 7. Status
 
