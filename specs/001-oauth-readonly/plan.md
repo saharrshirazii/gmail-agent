@@ -65,6 +65,7 @@ sign-in) live in a `secrets/` folder that is git-ignored.
 ```dotenv
 # Step 2 onwards; not needed for step 1
 ANTHROPIC_API_KEY=
+CLAUDE_MODEL=claude-opus-5-6
 
 GOOGLE_CREDENTIALS_FILE=secrets/credentials.json
 GOOGLE_TOKEN_FILE=secrets/token.json
