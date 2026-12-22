@@ -38,7 +38,7 @@ new OAuth scopes (needs Sahar's approval), and technical notes for the plan.
 - Read tools get `ToolAnnotations(readOnlyHint=True)`.
 - `PreToolUse` / `PostToolUse` hooks write to `actions.log`.
 - Use `ClaudeSDKClient` for a multi-turn chat session.
-- Model: **open question for Sahar**; it will be set in `.env` either way.
+- Model: **open question for Sahar**; it will be set in `.env` either way. Before relying on it, check the chosen ID with the Models API (`client.models.retrieve(id)`) using Sahar's key.
 
 ---
 
