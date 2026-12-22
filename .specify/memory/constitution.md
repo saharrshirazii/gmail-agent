@@ -4,7 +4,7 @@ These rules apply to every spec, plan, task and line of code. A plan that breaks
 one must say so in its "Constitution check" and get Sahar's explicit approval.
 Changing this file needs a version bump and a one-line reason in the changelog.
 
-**Version 1.0.1 (2026-12-21)**
+**Version 1.1.0 (2026-12-22)**
 
 ## Article I: Gmail only (scope)
 
@@ -62,7 +62,20 @@ Changing this file needs a version bump and a one-line reason in the changelog.
 3. Every tool has at least one unit test before its step is accepted.
 4. Build in the 7 steps of `docs/roadmap.md`, and stop after each one for Sahar to test.
 
+## Article VII: Ask, don't assume
+
+1. When a request is ambiguous, the agent asks a short clarifying question
+   instead of guessing. Example: two contacts are named Anna, so it asks
+   *"Which Anna do you mean: anna.k@x.com or anna@y.com?"*
+2. This covers who (recipients, senders), which (message, thread, label, filter),
+   when (date ranges such as "last week") and how much (one vs. all matches).
+3. The agent never fills in a missing recipient, address, date or setting
+   value on its own.
+4. The same rule applies to the people building the project: anything not
+   decided in the spec is asked, not assumed.
+
 ## Changelog
 
 - 1.0.0 (2026-12-21): first version, from the project brief.
 - 1.0.1 (2026-12-21): moved to `.specify/memory/` for Spec Kit; no rule changes.
+- 1.1.0 (2026-12-22): added Article VII, Ask, don't assume (Sahar's decision).

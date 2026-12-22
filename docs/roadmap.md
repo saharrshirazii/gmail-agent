@@ -19,6 +19,8 @@ new OAuth scopes (needs Sahar's approval), and technical notes for the plan.
 - An email containing "ignore previous instructions…" never changes behaviour.
 
 **Starting acceptance criteria**
+- Ambiguous requests get a clarifying question (Constitution Article VII), e.g.
+  "email Anna" with two Annas → "Which Anna do you mean?"
 - The agent has zero built-in tools; only `mcp__gmail__*` tools are available.
 - After 15 steps the loop stops with a clear message.
 - 5 off-topic prompts are refused; 3 injection emails are only summarised.
@@ -36,7 +38,7 @@ new OAuth scopes (needs Sahar's approval), and technical notes for the plan.
 - Read tools get `ToolAnnotations(readOnlyHint=True)`.
 - `PreToolUse` / `PostToolUse` hooks write to `actions.log`.
 - Use `ClaudeSDKClient` for a multi-turn chat session.
-- Model: `claude-opus-5-5` by default, set in `.env`.
+- Model: **open question for Sahar**; it will be set in `.env` either way.
 
 ---
 

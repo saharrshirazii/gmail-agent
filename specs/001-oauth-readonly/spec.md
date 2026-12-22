@@ -90,3 +90,11 @@ have to sign in every time I run the app.*
 - Q: Default number of search results? → A: 10 (max 50).
 - Q: CLI output format? → A: Plain lines, one result per line.
 - Q: Python package manager? → A: uv (`uv sync`, `uv run`).
+
+### Session 2026-12-22 (confirmed by Sahar)
+- Q: Max body length? → A: 20,000 characters, then `[truncated]`.
+- Q: Max messages per thread? → A: 25.
+- Q: Max search results? → A: 50 (default 10).
+- Q: Python version? → A: 3.11 or newer.
+- Q: Where do secrets live? → A: git-ignored `secrets/` (`credentials.json`, `token.json`).
+- Q: `actions.log` format? → A: one JSON line per action.
