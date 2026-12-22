@@ -142,7 +142,7 @@ Single project at the repository root: `agent/`, `tools/`, `config/`, `tests/` (
 
 - [ ] T028 [P] "Step 1 quick start" in `README.md` (install, auth, three example commands)
 - [ ] T029 `uv run pytest` green and `uv run ruff check` clean
-- [ ] T030 Implement the open edge case in spec.md (no internet connection) once Sahar answers
+- [ ] T030 [P] Test then implement the no-connection message (`No connection to Gmail. Check your internet and try again.`) for network errors in `tools/gmail_client.py` and `agent/cli.py` (FR-016)
 - [ ] T031 **Sahar's manual acceptance run** on the test account:
   - [ ] US1 scenarios 1 to 6 (consent screen read-only, sign in once, refresh, invalid token, `git status` clean)
   - [ ] US2 scenarios 1 to 3 (search, empty, invalid)

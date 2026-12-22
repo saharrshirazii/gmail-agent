@@ -24,7 +24,7 @@ tools are plain Python functions that step 2 will wrap for the Claude Agent SDK.
 
 **Project Type**: CLI (later: agent)
 
-**Performance Goals**: [NEEDS CLARIFICATION: none set; see spec SC-007]
+**Performance Goals**: none for now (Sahar, 2026-12-22)
 
 **Constraints**: read-only permission; body cut at 20,000 characters; thread capped at 25 messages; search default 10, max 50
 
@@ -185,6 +185,7 @@ Data shapes (`dataclasses`): `EmailSummary`, `Email` (adds `to`, `cc`, `labels`,
 | `HttpError` 404 | `NotFoundError` → CLI prints `Email not found.` |
 | `HttpError` 400 on search | CLI prints Gmail's message. |
 | `HttpError` 429 / 5xx | Retry with exponential backoff (the client's `num_retries=3`). |
+| No network (connection / DNS error) | CLI prints `No connection to Gmail. Check your internet and try again.` |
 | Missing `credentials.json` | Friendly message pointing to `setup-checklist.md`. |
 
 ## Logging (`tools/action_log.py`)

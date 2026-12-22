@@ -124,7 +124,7 @@ As a user, I want to be sure that this step cannot change my mailbox.
 - Unknown message or thread ID (US3, scenario 5).
 - Thread over 25 messages (US4, scenario 2).
 - Gmail rate limits or temporary server errors → retried a few times before an error is shown.
-- No internet connection → [NEEDS CLARIFICATION: what should the user see? A plain "No connection to Gmail" message, or something else?]
+- No internet connection → the app prints `No connection to Gmail. Check your internet and try again.` (no stack trace).
 
 ## Requirements *(mandatory)*
 
@@ -145,6 +145,7 @@ As a user, I want to be sure that this step cannot change my mailbox.
 - **FR-013**: System MUST NOT change the mailbox in any way (no write permission requested, no write calls in code).
 - **FR-014**: System MUST show friendly messages, not stack traces, for not-found, invalid query, missing credentials and sign-in problems.
 - **FR-015**: Command-line output MUST be plain lines, one result per line.
+- **FR-016**: Without an internet connection, System MUST print `No connection to Gmail. Check your internet and try again.`
 
 ### Key Entities
 
@@ -164,7 +165,6 @@ As a user, I want to be sure that this step cannot change my mailbox.
 - **SC-004**: 0 mailbox changes after reading: unread emails stay unread.
 - **SC-005**: 100% of tool calls produce exactly one `actions.log` line, and 0 log lines contain body text.
 - **SC-006**: Every read tool has at least one passing unit test with a mocked Gmail service.
-- **SC-007**: [NEEDS CLARIFICATION: is there a response-time target, e.g. "a search returns within N seconds"? None has been set.]
 
 ## Assumptions
 
@@ -189,3 +189,5 @@ As a user, I want to be sure that this step cannot change my mailbox.
 - Q: Python version? → A: 3.11 or newer.
 - Q: Where do secrets live? → A: git-ignored `secrets/` (`credentials.json`, `token.json`).
 - Q: `actions.log` format? → A: one JSON line per action.
+- Q: What does the user see with no internet? → A: `No connection to Gmail. Check your internet and try again.`
+- Q: Speed target? → A: None for now.
