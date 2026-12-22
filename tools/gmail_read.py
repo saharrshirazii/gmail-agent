@@ -59,7 +59,8 @@ class Email(EmailSummary):
 class Thread:
     """A conversation, oldest email first.
 
-    `messages` stops at the configured cap; `total_messages` is the real count.
+    `messages` holds only the newest ones when the thread is longer than the
+    configured cap; `total_messages` is the real count.
     """
 
     id: str
@@ -106,13 +107,13 @@ def read_email(service: Any, message_id: str) -> Email:
 
 
 def read_thread(service: Any, thread_id: str) -> Thread:
-    """Read every message in a thread, oldest first, up to 25 messages."""
+    """Read a thread, oldest message first. Only the newest 25 messages are returned."""
     with logged_action("read_thread", {"thread_id": thread_id}):
         _require_id(thread_id)
         request = service.users().threads().get(userId="me", id=thread_id, format="full")
         raw = execute(request)
         messages = sorted(raw.get("messages", []), key=lambda m: int(m.get("internalDate", 0)))
-        shown = messages[: get_settings().thread_max_messages]
+        shown = messages[-get_settings().thread_max_messages :]
         return Thread(
             id=raw["id"],
             messages=[_to_email(message) for message in shown],

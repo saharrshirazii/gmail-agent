@@ -157,7 +157,7 @@ def read_email(service, message_id: str) -> Email:
     """Read one email by message ID. Body is plain text, wrapped as untrusted data."""
 
 def read_thread(service, thread_id: str) -> Thread:
-    """Read every message in a thread, oldest first."""
+    """Read a thread, oldest message first. Only the newest 25 messages are returned."""
 ```
 
 | Function | Gmail API calls |

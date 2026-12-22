@@ -13,10 +13,11 @@ def test_messages_are_oldest_first(service):
     assert thread.messages[0].body.startswith('<untrusted_email id="thread3_m01">')
 
 
-def test_only_the_first_25_are_returned(service):
+def test_only_the_newest_25_are_returned_oldest_first(service):
     thread = read_thread(service, "thread30")
     assert len(thread.messages) == 25
-    assert thread.messages[0].id == "thread30_m01"
+    assert thread.messages[0].id == "thread30_m06"
+    assert thread.messages[-1].id == "thread30_m30"
     assert thread.total_messages == 30
 
 

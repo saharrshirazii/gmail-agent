@@ -97,12 +97,13 @@ def _read(args: argparse.Namespace) -> None:
 def _thread(args: argparse.Namespace) -> None:
     service = _service_for("read_thread", {"thread_id": args.thread_id})
     thread = read_thread(service, args.thread_id)
-    for number, email in enumerate(thread.messages, start=1):
+    skipped = thread.total_messages - len(thread.messages)
+    if skipped:
+        print(f"Showing the newest {len(thread.messages)} of {thread.total_messages} messages.\n")
+    for number, email in enumerate(thread.messages, start=skipped + 1):
         print(f"--- Message {number} of {thread.total_messages} ---")
         _print_email(email)
         print()
-    if len(thread.messages) < thread.total_messages:
-        print(f"Showing the first {len(thread.messages)} of {thread.total_messages} messages.")
 
 
 def _service_for(tool: str, tool_args: Mapping[str, Any]) -> Any:

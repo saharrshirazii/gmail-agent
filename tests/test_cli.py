@@ -52,9 +52,13 @@ def test_read(signed_in, capsys):
 
 def test_thread_note(signed_in, capsys):
     assert cli.main(["thread", "thread30"]) == 0
-    assert "Showing the first 25 of 30 messages." in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert out.startswith("Showing the newest 25 of 30 messages.\n")
+    assert "--- Message 5 of 30 ---" not in out
+    assert "--- Message 6 of 30 ---\nID: thread30_m06\n" in out
+    assert "--- Message 30 of 30 ---\nID: thread30_m30\n" in out
     cli.main(["thread", "thread3"])
-    assert "Showing the first" not in capsys.readouterr().out
+    assert "Showing the newest" not in capsys.readouterr().out
 
 
 @pytest.mark.parametrize(
