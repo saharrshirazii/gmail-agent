@@ -11,6 +11,8 @@ new OAuth scopes (needs Sahar's approval), and technical notes for the plan.
 
 ## 002 Agent loop + system prompt
 
+**Fully specified in [specs/002-agent-loop/](../specs/002-agent-loop/).** Where this outline differs, the spec and plan win.
+
 **Goal:** chat with Claude in the terminal; it can use only the 3 read tools.
 
 **User stories**

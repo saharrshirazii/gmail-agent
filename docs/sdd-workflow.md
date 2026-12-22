@@ -73,7 +73,7 @@ gmail-agent/
     ├── 001-oauth-readonly/          ← build step 1 (fully written)
     │   ├── spec.md  plan.md  tasks.md
     │   └── setup-checklist.md       ← what Sahar does by hand
-    ├── 002-agent-loop/              ← created by /speckit-specify after step 1 is accepted
+    ├── 002-agent-loop/              ← build step 2 (spec, plan, tasks, quickstart)
     └── ...
 ```
 
@@ -123,7 +123,7 @@ feature branch ──PR──▶ dev ──(Sahar, when everything works)──�
 | Step | Spec | Plan | Tasks | Code | Accepted |
 |---|---|---|---|---|---|
 | 001 OAuth + read-only | ✅ draft | ✅ draft | ✅ draft | ✅ | ⬜ |
-| 002 Agent loop | outline in roadmap | ⬜ | ⬜ | ⬜ | ⬜ |
+| 002 Agent loop | ✅ draft | ✅ draft | ✅ draft | ⬜ | ⬜ |
 | 003 Write tools | outline | ⬜ | ⬜ | ⬜ | ⬜ |
 | 004 Labels, filters, settings | outline | ⬜ | ⬜ | ⬜ | ⬜ |
 | 005 Standout features | outline | ⬜ | ⬜ | ⬜ | ⬜ |
